@@ -3,6 +3,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 PluginComponent {
@@ -102,7 +103,7 @@ PluginComponent {
             Row {
                 id: hRow
                 spacing: Theme.spacingXS
-                DankIcon {
+                DIcon {
                     name: root._pillIcon()
                     size: root.iconSize
                     color: Theme.surfaceText
@@ -134,7 +135,7 @@ PluginComponent {
             Column {
                 id: vCol
                 spacing: Theme.spacingXS
-                DankIcon {
+                DIcon {
                     name: root._pillIcon()
                     size: root.iconSize
                     color: Theme.surfaceText
@@ -199,7 +200,7 @@ PluginComponent {
             Row {
                 width: parent.width
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     text: root.nmEnabled ? "Turn off night mode" : "Turn on night mode"
                     iconName: root.nmEnabled ? "wb_sunny" : "nights_stay"
                     buttonHeight: 32
@@ -219,13 +220,13 @@ PluginComponent {
                     font.weight: Font.Medium
                     color: Theme.surfaceText
                 }
-                DankSlider {
+                DSlider {
                     width: parent.width
                     minimum: root.minK
                     maximum: root.maxK
                     value: root.targetNightK
                     unit: "K"
-                    leftIcon: "nights_stay"
+                    startIcon: "nights_stay"
                     onSliderValueChanged: v => root.setTargetTemp(v)
                 }
             }
@@ -241,13 +242,13 @@ PluginComponent {
                     font.weight: Font.Medium
                     color: Theme.surfaceText
                 }
-                DankSlider {
+                DSlider {
                     width: parent.width
                     minimum: root.targetNightK
                     maximum: 6500
                     value: root.targetDayK
                     unit: "K"
-                    leftIcon: "wb_sunny"
+                    startIcon: "wb_sunny"
                     onSliderValueChanged: v => root.setDayTemp(v)
                 }
             }
@@ -262,7 +263,7 @@ PluginComponent {
                     font.weight: Font.Medium
                     color: Theme.surfaceText
                 }
-                DankFilterChips {
+                DFilterChips {
                     width: parent.width
                     model: root.presetTempsK.map(k => parseInt(k) + "K")
                     currentIndex: root.presetTempsK.map(k => parseInt(k)).indexOf(root.targetNightK)
@@ -284,7 +285,7 @@ PluginComponent {
                 }
                 Row {
                     spacing: Theme.spacingS
-                    DankButton {
+                    DButton {
                         text: root.autoEnabled ? "Auto on" : "Auto off"
                         iconName: root.autoEnabled ? "autorenew" : "schedule"
                         buttonHeight: 30
@@ -292,7 +293,7 @@ PluginComponent {
                         onClicked: root.setAutoEnabled(!root.autoEnabled)
                     }
                 }
-                DankButtonGroup {
+                DButtonGroup {
                     width: parent.width
                     visible: root.autoEnabled
                     model: ["time", "location"]
@@ -348,13 +349,13 @@ PluginComponent {
 
     onCcWidgetToggled: root.toggleNightMode()
 
-    // CC clamps detail height to whatever the tile can give us - wrap the body in a DankFlickable so it scrolls instead of clipping the bottom (presets/ automation/footer) when content is taller than the available space.
+    // CC clamps detail height to whatever the tile can give us - wrap the body in a DFlickable so it scrolls instead of clipping the bottom (presets/ automation/footer) when content is taller than the available space.
     ccDetailContent: Component {
         Rectangle {
             radius: Theme.cornerRadius
             color: Theme.withAlpha(Theme.surfaceContainerHigh, Theme.popupTransparency)
 
-            DankFlickable {
+            DFlickable {
                 id: ccFlick
                 anchors.fill: parent
                 anchors.margins: Theme.spacingM

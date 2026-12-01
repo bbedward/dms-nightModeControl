@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 PluginSettings {
@@ -59,13 +60,13 @@ PluginSettings {
             wrapMode: Text.WordWrap
             width: parent.width
         }
-        DankSlider {
+        DSlider {
             width: parent.width
             minimum: 100
             maximum: 1000
             value: pluginData.stepK ?? 500
             unit: "K"
-            leftIcon: "tune"
+            startIcon: "tune"
             onSliderDragFinished: v => root.saveValue("stepK", Math.round(v / 100) * 100)
         }
     }
@@ -74,13 +75,13 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingXS
         StyledText { text: "Minimum target (Kelvin)"; font.pixelSize: Appearance.fontSize.normal; color: Theme.surfaceText }
-        DankSlider {
+        DSlider {
             width: parent.width
             minimum: 1500
             maximum: 4500
             value: pluginData.minK ?? 2500
             unit: "K"
-            leftIcon: "thermostat"
+            startIcon: "thermostat"
             onSliderDragFinished: v => root.saveValue("minK", Math.round(v / 500) * 500)
         }
     }
@@ -96,13 +97,13 @@ PluginSettings {
             wrapMode: Text.WordWrap
             width: parent.width
         }
-        DankSlider {
+        DSlider {
             width: parent.width
             minimum: 3000
             maximum: 6000
             value: pluginData.maxK ?? 6000
             unit: "K"
-            leftIcon: "thermostat"
+            startIcon: "thermostat"
             onSliderDragFinished: v => root.saveValue("maxK", Math.round(v / 500) * 500)
         }
     }
@@ -126,7 +127,7 @@ PluginSettings {
             wrapMode: Text.WordWrap
             width: parent.width
         }
-        DankButtonGroup {
+        DButtonGroup {
             width: parent.width
             model: pillFormatCol.formats.map(f => f.label)
             currentIndex: Math.max(0, pillFormatCol.formats.findIndex(f => f.id === pillFormatCol.current))
@@ -209,7 +210,7 @@ PluginSettings {
                             font.pixelSize: Appearance.fontSize.small
                             anchors.verticalCenter: parent.verticalCenter
                         }
-                        DankIcon {
+                        DIcon {
                             name: "close"
                             size: 14
                             color: Theme.surfaceVariantText
@@ -229,7 +230,7 @@ PluginSettings {
         Row {
             width: parent.width
             spacing: Theme.spacingS
-            DankTextField {
+            DTextField {
                 id: addField
                 width: 120
                 placeholderText: "e.g. 6500"
@@ -237,7 +238,7 @@ PluginSettings {
                     if (root._addPreset(text)) text = "";
                 }
             }
-            DankButton {
+            DButton {
                 text: "Add"
                 iconName: "add"
                 buttonHeight: 32
@@ -246,7 +247,7 @@ PluginSettings {
                     if (root._addPreset(addField.text)) addField.text = "";
                 }
             }
-            DankButton {
+            DButton {
                 text: "Reset to defaults"
                 iconName: "restart_alt"
                 buttonHeight: 32
@@ -256,7 +257,7 @@ PluginSettings {
         }
     }
 
-    DankToggle {
+    DToggle {
         width: parent.width
         text: "Hide pill when night mode is off"
         description: "Pill disappears from the bar when night mode is inactive. CC widget is unaffected."
@@ -267,7 +268,7 @@ PluginSettings {
         }
     }
 
-    DankToggle {
+    DToggle {
         width: parent.width
         text: "Verbose log"
         description: "Print toggle / temp-set actions to journalctl --user -t dms"
